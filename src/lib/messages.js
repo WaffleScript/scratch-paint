@@ -36,6 +36,11 @@ const messages = defineMessages({
         description: 'Label for the reshape tool, which allows changing the points in the lines of the vectors',
         id: 'paint.reshapeMode.reshape'
     },
+    polygon: {
+        defaultMessage: 'Polygon',
+        description: 'Label for the polygon tool',
+        id: 'paint.polygonMode.polygon'
+    },
     roundedRect: {
         defaultMessage: 'Rounded Rectangle',
         description: 'Label for the rounded rectangle tool',
