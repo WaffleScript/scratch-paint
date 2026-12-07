@@ -18,6 +18,7 @@ class RectTool extends paper.Tool {
      * @param {function} clearSelectedItems Callback to clear the set of selected items in the Redux state
      * @param {function} setCursor Callback to set the visible mouse cursor
      * @param {!function} onUpdateImage A callback to call when the image visibly changes
+     * @param {string} [mode=Modes.RECT] The selection mode used by this shape tool
      */
     constructor (setSelectedItems, clearSelectedItems, setCursor, onUpdateImage, mode = Modes.RECT) {
         super();
