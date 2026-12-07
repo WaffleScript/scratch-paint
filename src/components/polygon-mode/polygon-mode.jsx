@@ -14,7 +14,7 @@ const PolygonModeComponent = props => (
             isSelected={props.isSelected}
             onMouseDown={props.onMouseDown}
         />
-        <label className={styles.sidesControl} onMouseDown={event => event.stopPropagation()}>
+        <label className={styles.sidesControl}>
             <span>Sides: {props.sides}</span>
             <input
                 aria-label="Polygon sides"
