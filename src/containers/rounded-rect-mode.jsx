@@ -24,7 +24,8 @@ class RoundedRectMode extends React.Component {
         bindAll(this, [
             'activateTool',
             'deactivateTool',
-            'validateColorState'
+            'validateColorState',
+            'handleCornerRadiusChange'
         ]);
     }
     componentDidMount () {
@@ -66,6 +67,13 @@ class RoundedRectMode extends React.Component {
         );
         this.tool.setColorState(this.props.colorState);
         this.tool.activate();
+    }
+    handleCornerRadiusChange (event) {
+        const cornerRadius = Number(event.target.value);
+        this.setState({cornerRadius});
+        if (this.tool) {
+            this.tool.setCornerRadius(cornerRadius);
+        }
     }
     validateColorState () { // TODO move to shared class
         // Make sure that at least one of fill/stroke is set, and that MIXED is not one of the colors.
