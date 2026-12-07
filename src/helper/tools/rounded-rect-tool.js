@@ -12,9 +12,12 @@ class RoundedRectTool extends RectTool {
     static get DEFAULT_RADIUS () {
         return 12;
     }
-    constructor (setSelectedItems, clearSelectedItems, setCursor, onUpdateImage) {
+    constructor (setSelectedItems, clearSelectedItems, setCursor, onUpdateImage, cornerRadius = RoundedRectTool.DEFAULT_RADIUS) {
         super(setSelectedItems, clearSelectedItems, setCursor, onUpdateImage, Modes.ROUNDED_RECT);
-        this.cornerRadius = RoundedRectTool.DEFAULT_RADIUS;
+        this.setCornerRadius(cornerRadius);
+    }
+    setCornerRadius (radius) {
+        this.cornerRadius = Math.max(0, Number(radius) || 0);
     }
     handleMouseDrag (event) {
         if (event.event.button > 0 || !this.active) return;
