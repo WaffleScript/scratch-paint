@@ -10,6 +10,7 @@ const vectorModesObj = {
     OVAL: null,
     RECT: null,
     ROUNDED_RECT: null,
+    POLYGON: null,
     TEXT: null
 };
 const bitmapModesObj = {
@@ -32,6 +33,8 @@ const GradientToolsModes = keyMirror({
     RESHAPE: null,
     OVAL: null,
     RECT: null,
+    ROUNDED_RECT: null,
+    POLYGON: null,
     LINE: null,
 
     BIT_OVAL: null,
