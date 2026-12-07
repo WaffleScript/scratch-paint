@@ -27,6 +27,7 @@ class RoundedRectMode extends React.Component {
             'validateColorState',
             'handleCornerRadiusChange'
         ]);
+        this.state = {cornerRadius: RoundedRectTool.DEFAULT_RADIUS};
     }
     componentDidMount () {
         if (this.props.isRoundedRectModeActive) {
@@ -47,8 +48,9 @@ class RoundedRectMode extends React.Component {
             this.deactivateTool();
         }
     }
-    shouldComponentUpdate (nextProps) {
-        return nextProps.isRoundedRectModeActive !== this.props.isRoundedRectModeActive;
+    shouldComponentUpdate (nextProps, nextState) {
+        return nextProps.isRoundedRectModeActive !== this.props.isRoundedRectModeActive ||
+            nextState.cornerRadius !== this.state.cornerRadius;
     }
     componentWillUnmount () {
         if (this.tool) {
@@ -63,7 +65,8 @@ class RoundedRectMode extends React.Component {
             this.props.setSelectedItems,
             this.props.clearSelectedItems,
             this.props.setCursor,
-            this.props.onUpdateImage
+            this.props.onUpdateImage,
+            this.state.cornerRadius
         );
         this.tool.setColorState(this.props.colorState);
         this.tool.activate();
@@ -130,6 +133,8 @@ class RoundedRectMode extends React.Component {
             <RoundedRectModeComponent
                 isSelected={this.props.isRoundedRectModeActive}
                 onMouseDown={this.props.handleMouseDown}
+                cornerRadius={this.state.cornerRadius}
+                onChangeCornerRadius={this.handleCornerRadiusChange}
             />
         );
     }
