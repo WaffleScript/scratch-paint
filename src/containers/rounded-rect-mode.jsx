@@ -15,7 +15,7 @@ import {clearSelectedItems, setSelectedItems} from '../reducers/selected-items';
 import {setCursor} from '../reducers/cursor';
 
 import {clearSelection, getSelectedLeafItems} from '../helper/selection';
-import RoundedRectTool from '../helper/tools/rect-tool';
+import RoundedRectTool from '../helper/tools/rounded-rect-tool';
 import RoundedRectModeComponent from '../components/rounded-rect-mode/rounded-rect-mode.jsx';
 
 class RoundedRectMode extends React.Component {
