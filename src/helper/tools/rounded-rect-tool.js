@@ -1,53 +1,39 @@
+import RectTool from './rect-tool';
 import paper from '@scratch/paper';
-import log from '../../log/log';
+import Modes from '../../lib/modes';
+import {styleShape} from '../style-path';
+import {getSquareDimensions} from '../math';
 
 /**
- * Tool for drawing rounded rectangles
+ * Rounded rectangle drawing tool. Shares rectangle selection, resize and nudge
+ * behavior while creating a true Paper.js rounded-rectangle path.
  */
-class RoundedRectTool extends paper.Tool {
-    /**
-     * @param {function} setHoveredItem Callback to set the hovered item
-     * @param {function} clearHoveredItem Callback to clear the hovered item
-     * @param {function} setSelectedItems Callback to set the set of selected items in the Redux state
-     * @param {function} clearSelectedItems Callback to clear the set of selected items in the Redux state
-     * @param {!function} onUpdateImage A callback to call when the image visibly changes
-     */
-    constructor (setHoveredItem, clearHoveredItem, setSelectedItems, clearSelectedItems, onUpdateImage) {
-        super();
-        this.setHoveredItem = setHoveredItem;
-        this.clearHoveredItem = clearHoveredItem;
-        this.setSelectedItems = setSelectedItems;
-        this.clearSelectedItems = clearSelectedItems;
-        this.onUpdateImage = onUpdateImage;
-        this.prevHoveredItemId = null;
-        
-        // We have to set these functions instead of just declaring them because
-        // paper.js tools hook up the listeners in the setter functions.
-        this.onMouseDown = this.handleMouseDown;
-        this.onMouseMove = this.handleMouseMove;
-        this.onMouseDrag = this.handleMouseDrag;
-        this.onMouseUp = this.handleMouseUp;
+class RoundedRectTool extends RectTool {
+    static get DEFAULT_RADIUS () {
+        return 12;
     }
-    /**
-     * To be called when the hovered item changes. When the select tool hovers over a
-     * new item, it compares against this to see if a hover item change event needs to
-     * be fired.
-     * @param {paper.Item} prevHoveredItemId ID of the highlight item that indicates the mouse is
-     *     over a given item currently
-     */
-    setPrevHoveredItemId (prevHoveredItemId) {
-        this.prevHoveredItemId = prevHoveredItemId;
+    constructor (setSelectedItems, clearSelectedItems, setCursor, onUpdateImage) {
+        super(setSelectedItems, clearSelectedItems, setCursor, onUpdateImage, Modes.ROUNDED_RECT);
+        this.cornerRadius = RoundedRectTool.DEFAULT_RADIUS;
     }
-    handleMouseDown () {
-        log.warn('Rounded Rectangle tool not yet implemented');
-    }
-    handleMouseMove () {
-    }
-    handleMouseDrag () {
-    }
-    handleMouseUp () {
-    }
-    deactivateTool () {
+    handleMouseDrag (event) {
+        if (event.event.button > 0 || !this.active) return;
+        if (this.isBoundingBoxMode) {
+            this.boundingBoxTool.onMouseDrag(event);
+            return;
+        }
+        if (this.rect) this.rect.remove();
+        const rect = new paper.Rectangle(event.downPoint, event.point);
+        const squareDimensions = getSquareDimensions(event.downPoint, event.point);
+        if (event.modifiers.shift) rect.size = squareDimensions.size.abs();
+        if (event.modifiers.alt) {
+            rect.center = event.downPoint;
+        } else if (event.modifiers.shift) {
+            rect.center = squareDimensions.position;
+        }
+        const radius = Math.min(this.cornerRadius, Math.abs(rect.width) / 2, Math.abs(rect.height) / 2);
+        this.rect = new paper.Path.RoundRectangle(rect, new paper.Size(radius, radius));
+        styleShape(this.rect, this.colorState);
     }
 }
 
