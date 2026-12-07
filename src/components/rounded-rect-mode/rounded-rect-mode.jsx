@@ -7,12 +7,25 @@ import styles from './rounded-rect-mode.css';
 import roundedRectIcon from './rounded-rectangle.svg';
 
 const RoundedRectModeComponent = props => (
-    <ToolSelectComponent
-        imgDescriptor={messages.roundedRect}
-        imgSrc={roundedRectIcon}
-        isSelected={props.isSelected}
-        onMouseDown={props.onMouseDown}
-    />
+    <div className={styles.wrapper}>
+        <ToolSelectComponent
+            imgDescriptor={messages.roundedRect}
+            imgSrc={roundedRectIcon}
+            isSelected={props.isSelected}
+            onMouseDown={props.onMouseDown}
+        />
+        <label className={styles.radiusControl} onMouseDown={event => event.stopPropagation()}>
+            <span>Corner radius: {props.cornerRadius}px</span>
+            <input
+                aria-label="Corner radius"
+                max="100"
+                min="0"
+                onChange={props.onChangeCornerRadius}
+                type="range"
+                value={props.cornerRadius}
+            />
+        </label>
+    </div>
 );
 
 RoundedRectModeComponent.propTypes = {
