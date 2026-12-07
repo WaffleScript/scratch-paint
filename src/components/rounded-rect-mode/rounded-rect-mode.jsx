@@ -14,7 +14,7 @@ const RoundedRectModeComponent = props => (
             isSelected={props.isSelected}
             onMouseDown={props.onMouseDown}
         />
-        <label className={styles.radiusControl} onMouseDown={event => event.stopPropagation()}>
+        <label className={styles.radiusControl}>
             <span>Corner radius: {props.cornerRadius}px</span>
             <input
                 aria-label="Corner radius"
